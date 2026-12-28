@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>IBF · Ex-Alunos e Carteirinhas</title>
+<meta name="description" content="Plataforma interna do IBF para acompanhamento de ex-alunos, carteirinhas, renovações e revisão de dados.">
+<meta name="robots" content="noindex,nofollow">
+<link rel="stylesheet" href="style.css">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Crect width='100' height='100' rx='20' fill='%23122a4a'/%3E%3Ctext x='50' y='64' font-size='38' font-family='Arial' font-weight='bold' fill='%23d8a93c' text-anchor='middle'%3EIBF%3C/text%3E%3C/svg%3E">
+</head>
+<body>
+
+<!-- LOGIN -->
+<section id="tela-login" class="login-wrap">
+  <div class="login-card">
+    <div class="marca">IBF</div>
+    <h1>Ex-Alunos e Carteirinhas</h1>
+    <p class="sub">Área interna da equipe. Acompanhe cadastros, vencimentos, renovações e a revisão semestral de dados.</p>
+    <div id="aviso-modo" class="aviso-modo" hidden></div>
+    <form id="form-login">
+      <label>E-mail da equipe
+        <input type="email" id="login-email" autocomplete="username" required placeholder="equipe@exemplo.com">
+      </label>
+      <label>Senha
+        <input type="password" id="login-senha" autocomplete="current-password" required placeholder="Sua senha">
+      </label>
+      <p id="login-erro" class="erro" hidden></p>
+      <button class="btn primario grande" type="submit" id="btn-login">Entrar</button>
+    </form>
+    <p class="nota" id="nota-login">Somente pessoas autorizadas da equipe têm acesso. Os dados dos ex-alunos nunca ficam públicos.</p>
+  </div>
+</section>
+
+<!-- APP -->
+<div id="app" hidden>
+  <header class="topo">
+    <div class="topo-inner">
+      <div class="titulo">
+        <span class="marca pequena">IBF</span>
+        <div>
+          <strong>Ex-Alunos e Carteirinhas</strong>
+          <small id="usuario-logado"></small>
+        </div>
+      </div>
+      <div class="topo-acoes">
+        <button class="btn claro" id="btn-exemplos" type="button">Dados de exemplo</button>
+        <button class="btn claro" id="btn-sair" type="button">Sair</button>
+      </div>
+    </div>
+    <div id="banner-modo" class="banner" hidden></div>
+  </header>
+
+  <main class="conteudo">
+    <!-- Painel -->
+    <section class="painel" aria-label="Resumo">
+      <button class="card-num total" data-filtro-status="" type="button">
+        <span class="num" id="num-total">0</span><span class="rotulo">Total cadastrado</span>
+      </button>
+      <button class="card-num emdia" data-filtro-status="em-dia" type="button">
+        <span class="num" id="num-emdia">0</span><span class="rotulo">Em dia</span>
+      </button>
+      <button class="card-num vencendo" data-filtro-status="vencendo" type="button">
+        <span class="num" id="num-vencendo">0</span><span class="rotulo">Vencendo em até 30 dias</span>
+      </button>
+      <button class="card-num vencida" data-filtro-status="vencida" type="button">
+        <span class="num" id="num-vencida">0</span><span class="rotulo">Carteirinhas vencidas</span>
+      </button>
+      <button class="card-num revisao" id="card-revisao" type="button">
+        <span class="num" id="num-revisao">0</span><span class="rotulo">Revisão de dados pendente (+6 meses)</span>
+      </button>
+    </section>
+
+    <!-- Abas -->
+    <nav class="abas" aria-label="Áreas">
+      <button class="aba ativa" data-aba="lista" type="button">Ex-alunos</button>
+      <button class="aba" data-aba="vencidos" type="button">Vencidos e vencendo</button>
+      <button class="aba" data-aba="revisao" type="button">Revisão semestral</button>
+      <button class="aba" data-aba="importar" type="button">Importar / Exportar</button>
+    </nav>
+
+    <!-- Lista / vencidos / revisão compartilham a tabela -->
+    <section id="area-lista">
+      <div class="barra">
+        <input type="search" id="busca" placeholder="Buscar por nome, CPF ou número da carteirinha…" aria-label="Buscar">
+        <select id="filtro-status" aria-label="Situação">
+          <option value="">Todas as situações</option>
+          <option value="em-dia">Em dia</option>
+          <option value="vencendo">Vencendo em até 30 dias</option>
+          <option value="vencida">Vencida</option>
+        </select>
+        <select id="filtro-curso" aria-label="Curso"><option value="">Todos os cursos</option></select>
+        <select id="filtro-ano" aria-label="Ano de conclusão"><option value="">Todos os anos</option></select>
+        <button class="btn primario" id="btn-novo" type="button">+ Novo ex-aluno</button>
+      </div>
+      <p class="resumo-lista" id="resumo-lista"></p>
+      <div class="tabela-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Ex-aluno</th><th>Curso</th><th>Carteirinha</th><th>Validade</th>
+              <th>Situação</th><th>Última atualização</th><th class="acoes-col">Ações</th>
+            </tr>
+          </thead>
+          <tbody id="corpo-tabela"></tbody>
+        </table>
+        <p id="lista-vazia" class="vazia" hidden>Nenhum ex-aluno encontrado com esses filtros.</p>
+      </div>
+    </section>
+
+    <!-- Importar / exportar -->
+    <section id="area-importar" hidden>
+      <div class="grade-2">
+        <div class="caixa">
+          <h2>Importar lista atual (CSV)</h2>
+          <p>Baixe o modelo, preencha no Excel ou Google Planilhas e envie aqui. A equipe não precisa digitar um por um.</p>
+          <button class="btn" id="btn-modelo" type="button">Baixar modelo CSV</button>
+          <label class="upload">Escolher arquivo CSV preenchido
+            <input type="file" id="arquivo-csv" accept=".csv,text/csv">
+          </label>
+          <p id="resultado-importacao" class="nota"></p>
+          <p class="nota">Colunas do modelo: nome, cpf, telefone, email, endereco, curso, ano_conclusao, numero_carteirinha, data_emissao, ultima_atualizacao, observacoes. Datas em dd/mm/aaaa ou aaaa-mm-dd. Linhas sem nome são ignoradas e contadas no relatório.</p>
+        </div>
+        <div class="caixa">
+          <h2>Exportar</h2>
+          <p>Baixa em CSV exatamente a lista que está filtrada na aba Ex-alunos, com situação e validade calculadas.</p>
+          <button class="btn" id="btn-exportar" type="button">Exportar lista filtrada (CSV)</button>
+          <h2 style="margin-top:1.4rem">Dados de exemplo</h2>
+          <p>Exemplos fictícios, marcados como EXEMPLO, servem só para testar. Eles saem todos de uma vez, sem tocar nos cadastros reais.</p>
+          <div class="linha-botoes">
+            <button class="btn" id="btn-carregar-exemplos" type="button">Carregar exemplos</button>
+            <button class="btn perigo-suave" id="btn-remover-exemplos" type="button">Remover todos os exemplos</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+  <footer class="rodape">IBF · Plataforma interna da equipe · Dados de ex-alunos com acesso restrito</footer>
+</div>
+
+<!-- Modal ficha / formulário -->
+<div id="modal" class="modal-fundo" hidden>
+  <div class="modal" role="dialog" aria-modal="true" aria-labelledby="modal-titulo">
+    <button class="fechar" id="modal-fechar" type="button" aria-label="Fechar">×</button>
+    <h2 id="modal-titulo"></h2>
+    <div id="modal-corpo"></div>
+  </div>
+</div>
+
+<div id="toast" class="toast" hidden></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
