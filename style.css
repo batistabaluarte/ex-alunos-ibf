@@ -122,3 +122,28 @@ textarea.mensagem{min-height:150px;line-height:1.5}
   .grade-2,.form-grade,.dados{grid-template-columns:1fr}
   .card-num .num{font-size:1.6rem}
 }
+
+/* acesso aluno / adm */
+.acesso-abas{display:grid;grid-template-columns:1fr 1fr;gap:.5rem;background:#eef2f7;padding:.35rem;border-radius:12px;margin-bottom:.4rem}
+.acesso-aba{border:none;background:transparent;padding:.65rem;border-radius:9px;font-weight:800;color:var(--cinza)}
+.acesso-aba.ativa{background:var(--azul);color:#fff}
+.etiqueta.reciclagem{background:#e0f2f1;color:#00695c}
+.etiqueta.fechada{background:#e8edf3;color:var(--cinza)}
+.barra-cursos{display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+.grade-cursos{display:grid;grid-template-columns:repeat(2,1fr);gap:1rem}
+.curso-card{background:var(--branco);border:1px solid var(--borda);border-radius:var(--raio);padding:1.2rem}
+.curso-card h3{margin:.1rem 0 .4rem;color:var(--azul)}
+.curso-card p{line-height:1.5;margin:.35rem 0}
+.check-curso{display:flex;gap:.6rem;align-items:flex-start;border:1px solid var(--borda);border-radius:10px;padding:.65rem .8rem;margin:.5rem 0;font-weight:600}
+.check-curso input[type=checkbox]{width:auto;margin-top:.2rem}
+.check-curso .ano-curso{width:110px;margin-left:auto}
+.visao-aluno{display:grid;gap:1rem}
+.cartao-carteirinha{background:linear-gradient(150deg,var(--azul),var(--azul2));color:#fff;border-radius:18px;padding:1.5rem;box-shadow:var(--sombra)}
+.cartao-carteirinha h2{color:#fff;margin:.2rem 0}
+.cartao-carteirinha .validade{font-size:1.35rem;font-weight:800;color:var(--dourado)}
+.secao-cursos{background:var(--branco);border:1px solid var(--borda);border-radius:var(--raio);padding:1.3rem}
+.secao-cursos h2{margin-top:0;font-size:1.15rem}
+.item-curso{border-top:1px solid var(--borda);padding:.8rem 0}
+.item-curso:first-of-type{border-top:none}
+.item-curso strong{color:var(--azul)}
+@media (max-width:900px){.grade-cursos{grid-template-columns:1fr}.check-curso{flex-wrap:wrap}.check-curso .ano-curso{margin-left:0}}

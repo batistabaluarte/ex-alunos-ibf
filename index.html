@@ -16,11 +16,15 @@
   <div class="login-card">
     <div class="marca">IBF</div>
     <h1>Ex-Alunos e Carteirinhas</h1>
-    <p class="sub">Área interna da equipe. Acompanhe cadastros, vencimentos, renovações e a revisão semestral de dados.</p>
+    <p class="sub">Aluno: entre com sua matrícula para ver sua carteirinha e seus cursos. Equipe: entre com e-mail e senha.</p>
+    <div class="acesso-abas" role="tablist" aria-label="Tipo de acesso">
+      <button type="button" class="acesso-aba ativa" id="aba-acesso-aluno">Sou aluno</button>
+      <button type="button" class="acesso-aba" id="aba-acesso-adm">Equipe (adm)</button>
+    </div>
     <div id="aviso-modo" class="aviso-modo" hidden></div>
     <form id="form-login">
-      <label>E-mail da equipe
-        <input type="email" id="login-email" autocomplete="username" required placeholder="equipe@exemplo.com">
+      <label id="rotulo-login-id">Número da matrícula
+        <input type="text" id="login-email" autocomplete="username" required placeholder="Ex.: IBF-0001">
       </label>
       <label>Senha
         <input type="password" id="login-senha" autocomplete="current-password" required placeholder="Sua senha">
@@ -28,7 +32,8 @@
       <p id="login-erro" class="erro" hidden></p>
       <button class="btn primario grande" type="submit" id="btn-login">Entrar</button>
     </form>
-    <p class="nota" id="nota-login">Somente pessoas autorizadas da equipe têm acesso. Os dados dos ex-alunos nunca ficam públicos.</p>
+    <p class="nota" id="nota-login">O aluno vê somente os próprios dados. A senha inicial é entregue pela equipe do IBF.</p>
+    <p class="nota" id="nota-exemplo-login" hidden></p>
   </div>
 </section>
 
@@ -76,13 +81,14 @@
       <button class="aba ativa" data-aba="lista" type="button">Ex-alunos</button>
       <button class="aba" data-aba="vencidos" type="button">Vencidos e vencendo</button>
       <button class="aba" data-aba="revisao" type="button">Revisão semestral</button>
+      <button class="aba" data-aba="cursos" type="button">Cursos e reciclagem</button>
       <button class="aba" data-aba="importar" type="button">Importar / Exportar</button>
     </nav>
 
     <!-- Lista / vencidos / revisão compartilham a tabela -->
     <section id="area-lista">
       <div class="barra">
-        <input type="search" id="busca" placeholder="Buscar por nome, CPF ou número da carteirinha…" aria-label="Buscar">
+        <input type="search" id="busca" placeholder="Buscar por nome, CPF ou matrícula…" aria-label="Buscar">
         <select id="filtro-status" aria-label="Situação">
           <option value="">Todas as situações</option>
           <option value="em-dia">Em dia</option>
@@ -98,7 +104,7 @@
         <table>
           <thead>
             <tr>
-              <th>Ex-aluno</th><th>Curso</th><th>Carteirinha</th><th>Validade</th>
+              <th>Ex-aluno</th><th>Cursos feitos</th><th>Matrícula</th><th>Validade</th>
               <th>Situação</th><th>Última atualização</th><th class="acoes-col">Ações</th>
             </tr>
           </thead>
@@ -106,6 +112,19 @@
         </table>
         <p id="lista-vazia" class="vazia" hidden>Nenhum ex-aluno encontrado com esses filtros.</p>
       </div>
+    </section>
+
+    <!-- Catálogo de cursos -->
+    <section id="area-cursos" hidden>
+      <div class="barra-cursos">
+        <div>
+          <h2 style="margin:.2rem 0">Catálogo de cursos</h2>
+          <p class="nota" style="margin:0">Reciclagem aberta é a atualização de um curso que o aluno já fez. Quem já concluiu o curso vê o aviso na área dele.</p>
+        </div>
+        <button class="btn primario" id="btn-novo-curso" type="button">+ Novo curso</button>
+      </div>
+      <div id="lista-cursos" class="grade-cursos"></div>
+      <p id="cursos-vazios" class="vazia caixa" hidden>Nenhum curso no catálogo ainda. Toque em “+ Novo curso” para cadastrar o primeiro.</p>
     </section>
 
     <!-- Importar / exportar -->
@@ -119,7 +138,7 @@
             <input type="file" id="arquivo-csv" accept=".csv,text/csv">
           </label>
           <p id="resultado-importacao" class="nota"></p>
-          <p class="nota">Colunas do modelo: nome, cpf, telefone, email, endereco, curso, ano_conclusao, numero_carteirinha, data_emissao, ultima_atualizacao, observacoes. Datas em dd/mm/aaaa ou aaaa-mm-dd. Linhas sem nome são ignoradas e contadas no relatório.</p>
+          <p class="nota">Colunas do modelo: nome, cpf, telefone, email, endereco, curso, ano_conclusao, numero_carteirinha (matrícula), data_emissao, ultima_atualizacao, observacoes. Datas em dd/mm/aaaa ou aaaa-mm-dd. Linhas sem nome são ignoradas e contadas no relatório.</p>
         </div>
         <div class="caixa">
           <h2>Exportar</h2>
@@ -135,7 +154,29 @@
       </div>
     </section>
   </main>
-  <footer class="rodape">IBF · Plataforma interna da equipe · Dados de ex-alunos com acesso restrito</footer>
+  <footer class="rodape">IBF · Área da equipe · Dados de ex-alunos com acesso restrito</footer>
+</div>
+
+<!-- ÁREA DO ALUNO -->
+<div id="area-aluno" hidden>
+  <header class="topo">
+    <div class="topo-inner">
+      <div class="titulo">
+        <span class="marca pequena">IBF</span>
+        <div>
+          <strong>Minha área</strong>
+          <small id="aluno-logado"></small>
+        </div>
+      </div>
+      <div class="topo-acoes">
+        <button class="btn claro" id="btn-trocar-senha" type="button">Trocar minha senha</button>
+        <button class="btn claro" id="btn-sair-aluno" type="button">Sair</button>
+      </div>
+    </div>
+    <div id="banner-modo-aluno" class="banner" hidden></div>
+  </header>
+  <main class="conteudo" id="conteudo-aluno"></main>
+  <footer class="rodape">IBF · Você vê somente os seus dados · Para renovar a carteirinha, fale com a equipe</footer>
 </div>
 
 <!-- Modal ficha / formulário -->
